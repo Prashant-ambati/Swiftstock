@@ -1,5 +1,13 @@
 # SwiftStock
 
+**[Try the interactive demo](https://prashant-ambati.github.io/Swiftstock/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Find idle items, change your resale threshold and estimate what remains after marketplace fees.
+
+Sample inventory runs in memory. Prices and usage are fictional. The iOS code is available separately.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 **Smart Personal Inventory & Resale App**
 
 ## 🚀 Vision
