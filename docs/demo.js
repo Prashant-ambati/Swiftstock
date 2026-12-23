@@ -107,17 +107,45 @@ let items = [
   ['Camera', 470, 120],
   ['Headphones', 110, 12],
 ]
+const storageKey = 'swiftstock.inventory.v1'
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey))
+  if (
+    Array.isArray(saved) &&
+    saved.every(
+      (a) =>
+        Array.isArray(a) &&
+        typeof a[0] === 'string' &&
+        Number.isFinite(a[1]) &&
+        Number.isFinite(a[2]),
+    )
+  )
+    items = saved
+} catch {}
 slider('idle', 'Minimum idle days', 45, 0, 180)
 slider('fees', 'Marketplace fee (%)', 10, 0, 30)
 field('name', 'New item', 'Monitor')
 slider('price', 'Estimated price · $', 150, 5, 1000, 5)
-button('Add item · 60 days idle', () => {
+slider('days', 'Days idle', 60, 0, 730)
+button('Clear inventory', () => {
+  if (confirm('Clear all items saved on this browser?')) {
+    items = []
+    render()
+  }
+})
+button('Add item', () => {
   if (val('name').trim()) {
-    items.push([val('name'), num('price'), 60])
+    items.push([val('name'), num('price'), num('days')])
     render()
   }
 })
 function render() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(items))
+  } catch {
+    out.textContent = 'Storage unavailable'
+  }
+
   const list = items
     .filter((x) => x[2] >= num('idle'))
     .sort((a, b) => b[1] - a[1])
@@ -134,6 +162,32 @@ function render() {
     list
       .map(([n, p, d]) => bar(n + ' · ' + d + ' days', p, list[0][1], '$' + p))
       .join('')
+  out.insertAdjacentHTML('beforeend', '<h2>Inventory</h2>')
+  items.forEach(([name, price, days], i) => {
+    const row = document.createElement('p')
+    row.textContent = name + ' · $' + price + ' · ' + days + ' days '
+    button(
+      'Copy to form',
+      () => {
+        $('#name').value = name
+        $('#price').value = price
+        $('#days').value = days
+        $('#price').oninput()
+        $('#days').oninput()
+        $('#name').focus()
+      },
+      row,
+    )
+    button(
+      'Remove',
+      () => {
+        items.splice(i, 1)
+        render()
+      },
+      row,
+    )
+    out.append(row)
+  })
 }
 
 render()

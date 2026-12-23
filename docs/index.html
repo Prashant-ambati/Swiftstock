@@ -219,9 +219,18 @@
       body {
         padding: 20px 4vw;
       }
+    }</style
+  ><link rel="stylesheet" href="studio.css" /><style>
+    body {
+      --tone: #c1ed56;
+      --size: 10vw;
     }
   </style>
   <header>
+    <a
+      href="https://prashant-ambati.github.io/Prashant-ambati/showcases/swiftstock/"
+      >PA / Showcase ↗</a
+    >
     <a href="https://prashant-ambati.github.io/Prashant-ambati/"
       >PA / Project index</a
     >
@@ -235,6 +244,16 @@
       after marketplace fees.
     </p>
   </article>
+  <div class="ticker" aria-hidden="true">
+    <span>
+      ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory
+      ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory
+      ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory
+      ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory
+      ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory ✳ SwiftStock / Inventory
+      ✳ SwiftStock / Inventory
+    </span>
+  </div>
   <main>
     <aside>
       <div id="controls"></div>
@@ -242,8 +261,33 @@
     </aside>
     <section id="out" aria-live="polite"></section>
   </main>
+  <div id="book" data-app="swiftstock">
+    <div class="tools">
+      <h2>Run library</h2>
+      <input
+        id="labelRun"
+        placeholder="Run name"
+        maxlength="64"
+        aria-label="Run name"
+      /><button id="pin">Save snapshot</button
+      ><button id="portable">Export JSON</button
+      ><button id="spread">Run CSV</button
+      ><button id="loadRun">Import JSON</button
+      ><input type="file" hidden id="importRun" accept=".json" /><button
+        id="printRun"
+      >
+        Print
+      </button>
+    </div>
+    <span id="status" role="status"
+      >Compare saved reports below. Saved inputs and results stay in this
+      browser. Uploaded images are excluded.</span
+    >
+    <div id="saved"></div>
+  </div>
+  <script type="module" src="library.js"></script>
   <p id="note">
-    Sample inventory runs in memory. Prices and usage are fictional. The iOS
+    Inventory saves in this browser when storage is available. Sample prices and usage are fictional. The iOS
     code is available separately.
   </p>
   <footer>Prashant Ambati · IIT Kharagpur</footer>

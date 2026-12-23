@@ -1,10 +1,10 @@
 # SwiftStock
 
-**[Try the interactive demo](https://prashant-ambati.github.io/Swiftstock/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/swiftstock/) · **[Open live app](https://prashant-ambati.github.io/Swiftstock/)** · [App source](docs/demo.js) · No sign-in required
 
 Find idle items, change your resale threshold and estimate what remains after marketplace fees.
 
-Sample inventory runs in memory. Prices and usage are fictional. The iOS code is available separately.
+Inventory saves in this browser when storage is available. Sample prices and usage are fictional. The iOS code is available separately.
 
 Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
 
@@ -37,3 +37,6 @@ SwiftStock helps you catalog, track, and resell your physical items with smart i
 ---
 
 **Declutter your life. Power the resale economy.** 
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.
